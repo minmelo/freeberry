@@ -1,0 +1,80 @@
+[gd_scene load_steps=6 format=3 uid="uid://bkdhgreabl4f0"]
+
+[ext_resource type="Texture2D" uid="uid://dni043xehurkm" path="res://Material freeway/escolhaberry.png" id="1_e1cw1"]
+[ext_resource type="Script" uid="uid://baykbfsjfibfi" path="res://escolha.gd" id="1_qjuv0"]
+[ext_resource type="FontFile" uid="uid://bslytspikbrdn" path="res://Material freeway/rainyhearts/rainyhearts.ttf" id="2_qjuv0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1ei4p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_10qdy"]
+
+[node name="selecaojogador" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_qjuv0")
+
+[node name="escolhaberry" type="Sprite2D" parent="."]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_e1cw1")
+centered = false
+
+[node name="1jogador" type="Button" parent="."]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 200.0
+offset_right = 700.0
+offset_bottom = 300.0
+theme_override_colors/font_disabled_color = Color(0.345098, 0.364706, 0.392157, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.64, 0.5056, 0.5168, 1)
+theme_override_colors/font_hover_color = Color(0.64, 0.5056, 0.5168, 1)
+theme_override_colors/font_color = Color(0.729412, 0.6, 0.537255, 1)
+theme_override_colors/font_focus_color = Color(0.729412, 0.6, 0.537255, 1)
+theme_override_colors/font_pressed_color = Color(0.64, 0.5056, 0.5168, 1)
+theme_override_fonts/font = ExtResource("2_qjuv0")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1ei4p")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_1ei4p")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_1ei4p")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_1ei4p")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_1ei4p")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_1ei4p")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1ei4p")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_1ei4p")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1ei4p")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_1ei4p")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1ei4p")
+text = "1 PLAYER
+"
+icon_alignment = 1
+
+[node name="2jogador" type="Button" parent="."]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 320.0
+offset_right = 702.0
+offset_bottom = 420.0
+theme_override_colors/font_disabled_color = Color(0.64, 0.5056, 0.5168, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.64, 0.5056, 0.5168, 1)
+theme_override_colors/font_hover_color = Color(0.64, 0.5056, 0.5168, 1)
+theme_override_colors/font_color = Color(0.729412, 0.6, 0.537255, 1)
+theme_override_colors/font_focus_color = Color(0.729412, 0.6, 0.537255, 1)
+theme_override_colors/font_pressed_color = Color(0.64, 0.5056, 0.5168, 1)
+theme_override_fonts/font = ExtResource("2_qjuv0")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_10qdy")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_10qdy")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_10qdy")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_10qdy")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_10qdy")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_10qdy")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_10qdy")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_10qdy")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_10qdy")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_10qdy")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_10qdy")
+text = "2 PLAYERS"
+
+[connection signal="pressed" from="1jogador" to="." method="_on_jogador_pressed"]
+[connection signal="pressed" from="2jogador" to="." method="_on_jogador_pressed"]

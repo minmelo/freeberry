@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c3mqmf4yol4vj"
+path="res://.godot/imported/player1colide.mp3-62c25a0ad5727a9d68ec57d1aac714ec.mp3str"
+
+[deps]
+
+source_file="res://Material freeway/sons/player1colide.mp3"
+dest_files=["res://.godot/imported/player1colide.mp3-62c25a0ad5727a9d68ec57d1aac714ec.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

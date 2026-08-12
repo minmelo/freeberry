@@ -1,0 +1,92 @@
+[gd_scene load_steps=16 format=3 uid="uid://be8n2hyvl4eae"]
+
+[ext_resource type="Script" uid="uid://b6gy0mq25d887" path="res://player.gd" id="1_urp6f"]
+[ext_resource type="Texture2D" uid="uid://bnrjkdfoe8056" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/baixo (1)/Untitled117_20250813162230 (1).png" id="2_ivps1"]
+[ext_resource type="Texture2D" uid="uid://ddk1kqnih1aid" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/baixo (1)/Untitled117_20250813162259 (1).png" id="3_urp6f"]
+[ext_resource type="Texture2D" uid="uid://de321ickteein" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/baixo (1)/Untitled117_20250813162246 (1).png" id="4_bwjto"]
+[ext_resource type="Texture2D" uid="uid://c1f33wugr3qf7" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/baixo (1)/Untitled117_20250813162311 (1).png" id="5_606se"]
+[ext_resource type="Texture2D" uid="uid://cb0sh6a5qhdyj" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/cima (1)/Untitled117_20250813151032 (1).png" id="6_u1c27"]
+[ext_resource type="Texture2D" uid="uid://b5bj4u5glu1os" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/cima (1)/Untitled117_20250813151512 (1).png" id="7_op7ga"]
+[ext_resource type="Texture2D" uid="uid://b23sljrfcu8fs" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/cima (1)/Untitled117_20250813151337 (1).png" id="8_q13i1"]
+[ext_resource type="Texture2D" uid="uid://21fqux15gblu" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/direita (1)/Untitled117_20250813150643 (1).png" id="9_pylmc"]
+[ext_resource type="Texture2D" uid="uid://bs4p6jrxncigw" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/direita (1)/Untitled117_20250813150615 (1).png" id="10_pbfsw"]
+[ext_resource type="Texture2D" uid="uid://b8f3x1jxyjs8y" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/esquerda certa/Untitled117_20250831012136.png" id="11_ivps1"]
+[ext_resource type="Texture2D" uid="uid://bmx4hd1x087gk" path="res://Material freeway/beury (1)-20250827T135753Z-1-001/beury (1)/esquerda certa/Untitled117_20250831012158.png" id="12_urp6f"]
+[ext_resource type="AudioStream" uid="uid://dusnfxx3mty3s" path="res://Material freeway/sons/punch-gaming-sound-effect-hd_RzlG1GE.mp3" id="13_urp6f"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p3qrp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ivps1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_urp6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bwjto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_606se")
+}],
+"loop": true,
+"name": &"baixo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_u1c27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_op7ga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_q13i1")
+}],
+"loop": true,
+"name": &"cima",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_pylmc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_pbfsw")
+}],
+"loop": true,
+"name": &"direita",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_ivps1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_urp6f")
+}],
+"loop": true,
+"name": &"esquerda",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6nql8"]
+radius = 19.2354
+
+[node name="player" type="Area2D"]
+script = ExtResource("1_urp6f")
+
+[node name="beury" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.015, 0.015)
+sprite_frames = SubResource("SpriteFrames_p3qrp")
+animation = &"esquerda"
+speed_scale = 8.0
+
+[node name="audicocolisao" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_urp6f")
+
+[node name="colisao" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_6nql8")
+
+[connection signal="body_entered" from="." to="." method="_on_Player_body_entered"]

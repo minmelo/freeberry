@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://bw6q7o7fp0ucu"]
+
+[ext_resource type="Texture2D" uid="uid://cyrmo4pshpukc" path="res://Material freeway/inicioberry.png" id="1_q0xg8"]
+[ext_resource type="Script" uid="uid://wkckcriaveso" path="res://inicio.gd" id="1_yogrx"]
+[ext_resource type="FontFile" uid="uid://bslytspikbrdn" path="res://Material freeway/rainyhearts/rainyhearts.ttf" id="2_yogrx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yogrx"]
+
+[node name="inicio" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_yogrx")
+
+[node name="Inicioberry" type="Sprite2D" parent="."]
+position = Vector2(640.5, 358.5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_q0xg8")
+
+[node name="botaoplay" type="Button" parent="Inicioberry"]
+offset_left = -70.625
+offset_top = 16.875
+offset_right = 46.375
+offset_bottom = 67.875
+theme_override_colors/font_disabled_color = Color(0.729412, 0.6, 0.537255, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.64, 0.5056, 0.5168, 1)
+theme_override_colors/font_hover_color = Color(0.64, 0.5056, 0.5168, 1)
+theme_override_colors/font_color = Color(0.729412, 0.6, 0.537255, 1)
+theme_override_colors/font_focus_color = Color(0.729412, 0.6, 0.537255, 1)
+theme_override_colors/font_pressed_color = Color(0.64, 0.5056, 0.5168, 1)
+theme_override_fonts/font = ExtResource("2_yogrx")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yogrx")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_yogrx")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_yogrx")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_yogrx")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_yogrx")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_yogrx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yogrx")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_yogrx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yogrx")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_yogrx")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yogrx")
+text = "PLAY"
+icon_alignment = 1
+
+[connection signal="pressed" from="Inicioberry/botaoplay" to="." method="_on_button_pressed"]

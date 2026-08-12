@@ -1,0 +1,64 @@
+[gd_scene load_steps=13 format=3 uid="uid://ck5uuf783w66s"]
+
+[ext_resource type="Script" uid="uid://cmis08ilmhmpg" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://be8n2hyvl4eae" path="res://player.tscn" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bipb784gfkn0t" path="res://Material freeway/wallpaperfreeway.png" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://vjol3yyrbbhq" path="res://linhaDeChegada.tscn" id="3_lquwl"]
+[ext_resource type="AudioStream" uid="uid://dw28o42t6rc18" path="res://Material freeway/sons/tema.mp3" id="5_dg77c"]
+[ext_resource type="AudioStream" uid="uid://caqbhdqy66w5j" path="res://Material freeway/sons/player1pontua.mp3" id="5_efxa6"]
+[ext_resource type="PackedScene" uid="uid://cmy7q665bdvmj" path="res://carros.tscn" id="6_272bh"]
+[ext_resource type="AudioStream" uid="uid://dy4lh8vwh5yok" path="res://Material freeway/sons/player2pontua.mp3" id="6_dg77c"]
+[ext_resource type="PackedScene" uid="uid://cragxq0chjsvl" path="res://hud.tscn" id="7_5vw27"]
+[ext_resource type="PackedScene" uid="uid://bq2lxmwil740t" path="res://player2.tscn" id="7_272bh"]
+[ext_resource type="AudioStream" uid="uid://crkpmowbeuysr" path="res://Material freeway/sons/vence.mp3" id="7_ycdy4"]
+[ext_resource type="AudioStream" uid="uid://dh24jlxwm32jc" path="res://Material freeway/sons/perdeop2.mp3" id="8_w48qg"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_lquwl")
+
+[node name="pista" type="Sprite2D" parent="."]
+texture = ExtResource("2_7mycd")
+centered = false
+
+[node name="player" parent="." instance=ExtResource("2_1bvp3")]
+position = Vector2(620, 690)
+
+[node name="linhadechegada" parent="." instance=ExtResource("3_lquwl")]
+position = Vector2(632, 26)
+
+[node name="TimerCarrosLentos" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="TimerCarrosRapidos" type="Timer" parent="."]
+wait_time = 0.3
+autostart = true
+
+[node name="AudioTema" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_dg77c")
+
+[node name="AudioPontoP1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_efxa6")
+
+[node name="AudioPontoP2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_dg77c")
+
+[node name="AudioVitoria" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_ycdy4")
+
+[node name="AudioDerrota" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_w48qg")
+
+[node name="Carros" parent="." instance=ExtResource("6_272bh")]
+
+[node name="HUD" parent="." instance=ExtResource("7_5vw27")]
+
+[node name="player2" parent="." instance=ExtResource("7_272bh")]
+position = Vector2(660, 690)
+
+[connection signal="pontua" from="player" to="." method="_on_player_pontua"]
+[connection signal="timeout" from="TimerCarrosLentos" to="." method="_on_timer_carros_lentos_timeout"]
+[connection signal="timeout" from="TimerCarrosRapidos" to="." method="_on_timer_carros_rapidos_timeout"]
+[connection signal="reinicia" from="HUD" to="." method="_on_hud_reinicia"]
+[connection signal="body_entered" from="player2" to="." method="_on_player_2_body_entered"]
+[connection signal="pontua" from="player2" to="." method="_on_player_2_pontua"]

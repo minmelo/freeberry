@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://vjol3yyrbbhq"]
+
+[ext_resource type="Texture2D" uid="uid://b4npxdg3t7lxt" path="res://Material freeway/safezone.png" id="1_vbsh7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2xd3l"]
+size = Vector2(1280, 18)
+
+[node name="LinhaDeChegada" type="RigidBody2D" groups=["linhadechegada"]]
+gravity_scale = 0.0
+
+[node name="sprite" type="Sprite2D" parent="."]
+position = Vector2(6, 4)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_vbsh7")
+
+[node name="colisaolinha" type="CollisionShape2D" parent="."]
+position = Vector2(6, 4)
+shape = SubResource("RectangleShape2D_2xd3l")
